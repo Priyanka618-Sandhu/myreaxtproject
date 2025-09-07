@@ -7,17 +7,31 @@ export default function TextForm(props) {
     let newText= text.toUpperCase();
     setText(newText);
   }
+    const handledownClick =()=>{
+    let newText= text.toLowerCase();
+    setText(newText);
+  }
     const handleOnChange =(evt)=>{
     console.log("onChange");
     setText(evt.target.value);
   }
   return (
-    <div>
+    <>
+    <div className='container'>
       <h1>{props.heading}</h1>
       <div className="mb-3">
       <textarea className="form-control" onChange={handleOnChange} value={text} id="mybox" rows="8"></textarea>
       </div>
-      <button className="btn btn-primary" onClick={handleUpClick }>Convet to UpperCase</button>
+      <button className="btn btn-primary" onClick={handleUpClick}>Convet to UpperCase</button>
+      <button className="btn btn-primary m-3" onClick={handledownClick}>Convet to LowerCase</button>
     </div>
+    <div className='container my-3'>
+      <h1>Your Text Summery</h1>
+      <p>{text.split(" ").length} words and {text.length} characters</p>
+      <p>{0.008 * text.split(" ").length} Minutes to read</p>
+      <h2>Preview</h2>
+      <p>{text}</p>
+    </div>
+    </>
   )
 }
